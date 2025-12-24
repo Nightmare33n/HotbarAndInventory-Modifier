@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "smallhotbar",
+	"version": "${version}",
+	"name": "SmallHotbar",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/smallhotbar/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"nightamre.mod.SmallHotbar"
+		],
+		"client": [
+			"nightamre.mod.SmallHotbarClient"
+		],
+		"fabric-datagen": [
+			"nightamre.mod.SmallHotbarDataGenerator"
+		]
+	},
+	"mixins": [
+		"smallhotbar.mixins.json",
+		{
+			"config": "smallhotbar.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.3",
+		"minecraft": "~1.21.5",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

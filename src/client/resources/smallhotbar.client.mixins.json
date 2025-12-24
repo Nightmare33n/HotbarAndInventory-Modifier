@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "nightamre.mod.mixin.client",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"HotbarHudMixin",
+		"InventoryScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
