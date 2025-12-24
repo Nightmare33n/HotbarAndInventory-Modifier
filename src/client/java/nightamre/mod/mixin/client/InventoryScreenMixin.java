@@ -25,8 +25,8 @@ public class InventoryScreenMixin {
 		}
 		MatrixStack matrices = context.getMatrices();
 		matrices.push();
-		float pivotX = context.getScaledWindowWidth() / 2.0F;
-		float pivotY = context.getScaledWindowHeight() / 2.0F;
+		float pivotX = (float) (context.getScaledWindowWidth() / 2.0F + SmallHotbarConfig.getInventoryOffsetX());
+		float pivotY = (float) (context.getScaledWindowHeight() / 2.0F + SmallHotbarConfig.getInventoryOffsetY());
 		matrices.translate(pivotX, pivotY, 0.0F);
 		matrices.scale(scale, scale, 1.0F);
 		matrices.translate(-pivotX, -pivotY, 0.0F);

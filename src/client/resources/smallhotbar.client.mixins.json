@@ -4,7 +4,9 @@
 	"compatibilityLevel": "JAVA_21",
 	"client": [
 		"HotbarHudMixin",
-		"InventoryScreenMixin"
+		"InventoryScreenMixin",
+		"StatusBarsMixin",
+		"CrosshairMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

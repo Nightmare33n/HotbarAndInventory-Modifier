@@ -21,13 +21,16 @@ public class HotbarHudMixin {
 	@Inject(method = "renderHotbar", at = @At("HEAD"))
 	private void smallhotbar$beginScaleHotbar(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
 		float scale = (float) SmallHotbarConfig.getHotbarScale();
-		if (Math.abs(scale - 1.0F) < 0.001F) {
+		float offsetX = (float) SmallHotbarConfig.getHotbarOffsetX();
+		float offsetY = (float) SmallHotbarConfig.getHotbarOffsetY();
+		if (Math.abs(scale - 1.0F) < 0.001F && Math.abs(offsetX) < 0.001F && Math.abs(offsetY) < 0.001F) {
 			return;
 		}
 		MatrixStack matrices = context.getMatrices();
 		matrices.push();
 		float pivotX = context.getScaledWindowWidth() / 2.0F;
 		float pivotY = context.getScaledWindowHeight() - 22.0F;
+		matrices.translate(offsetX, offsetY, 0.0F);
 		matrices.translate(pivotX, pivotY, 0.0F);
 		matrices.scale(scale, scale, 1.0F);
 		matrices.translate(-pivotX, -pivotY, 0.0F);
